@@ -22,10 +22,10 @@ from dataclasses import dataclass
 from typing import override
 
 from amane.plugin import (
+    FailureReason,
     FetchOptions,
     FilmSourcePlugin,
     FilmSourceProvider,
-    FailureReason,
     MediaMetadata,
     PluginContext,
     RequestError,

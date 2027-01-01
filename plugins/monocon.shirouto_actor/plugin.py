@@ -19,10 +19,10 @@ from typing import override
 from urllib.parse import quote
 
 from amane.plugin import (
+    FailureReason,
     FetchOptions,
     FilmSourcePlugin,
     FilmSourceProvider,
-    FailureReason,
     MediaMetadata,
     PluginContext,
     RequestError,
@@ -37,8 +37,8 @@ from amane.plugin import (
 #: 番号即详情页 URL 末段. 无码番号写作下划线形态, 站点不收录, 不构造地址.
 _AW_NUMBER = re.compile(r"[a-z0-9-]+")
 #: 概要表的「AV女優名」: 限定在紧邻的 dd 内, 排除页面下方的相关链接.
-_AW_DT_DD = re.compile(r'<dt[^>]*>\s*AV女優名\s*</dt>\s*<dd[^>]*>(.*?)</dd>', re.S)
-_AW_ACTRESS_LINK = re.compile(r'<a[^>]+href="[^"]*?/av-actress/[^"]*"[^>]*>(.*?)</a>', re.S)
+_AW_DT_DD = re.compile(r"<dt[^>]*>\s*AV女優名\s*</dt>\s*<dd[^>]*>(.*?)</dd>", re.DOTALL)
+_AW_ACTRESS_LINK = re.compile(r'<a[^>]+href="[^"]*?/av-actress/[^"]*"[^>]*>(.*?)</a>', re.DOTALL)
 _TAG = re.compile(r"<[^>]+>")
 _AW_BASE = "https://av-wiki.net"
 
